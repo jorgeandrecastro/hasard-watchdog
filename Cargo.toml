@@ -1,0 +1,20 @@
+[package]
+name = "hazard3-watchdog"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+description = "Multi-task supervisor and RP2350 (Hazard3 RISC-V) hardware watchdog driver for no_std, zero-allocation firmware"
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+keywords = ["rp2350", "hazard3", "riscv", "watchdog", "no-std"]
+categories = ["embedded", "no-std", "hardware-support"]
+
+[dependencies]
+critical-section = "1.2"
+
+[dev-dependencies]
+# Host-side `critical_section` implementation, used only by `cargo test`.
+critical-section = { version = "1.2", features = ["std"] }
+
+[package.metadata.docs.rs]
+targets = ["riscv32imac-unknown-none-elf"]
