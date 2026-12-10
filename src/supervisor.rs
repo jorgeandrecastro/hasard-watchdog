@@ -332,7 +332,7 @@ pub fn boot_report<B: WatchdogBackend>(backend: &B, reason: ResetReason) -> Boot
 /// Monotonic tick source plus delay future, for [`Supervisor::run`].
 ///
 /// Implement this on top of any executor timer (for example a
-/// `hazard3-executor` timer queue) or a hand-written future.
+/// `hasard-executor` timer queue) or a hand-written future.
 pub trait AsyncTimer {
     /// Future that completes after the requested delay.
     type Delay: Future<Output = ()>;

@@ -1,7 +1,7 @@
-//! # hazard3-watchdog
+//! # hasard-watchdog
 //!
 //! A `#![no_std]`, allocation-free watchdog toolkit for the RP2350 running on
-//! its Hazard3 RISC-V cores.
+//! its Hasard RISC-V cores.
 //!
 //! The crate has two deliberately separate layers:
 //!

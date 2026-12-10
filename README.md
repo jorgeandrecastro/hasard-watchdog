@@ -1,7 +1,7 @@
-# hazard3-watchdog
+# hasard-watchdog
 
 A `#![no_std]`, allocation-free watchdog toolkit for the **RP2350** running on its
-**Hazard3 RISC-V** cores (`riscv32imac-unknown-none-elf`).
+**Hasard RISC-V** cores (`riscv32imac-unknown-none-elf`).
 
 Licensed under **MIT OR Apache-2.0**.
 
@@ -57,7 +57,7 @@ Licensed under **MIT OR Apache-2.0**.
 ## Usage
 
 ```rust,ignore
-use hazard3_watchdog::{boot_report, ResetReason, Supervisor, TaskTable, Watchdog, WatchdogConfig};
+use hasard_watchdog::{boot_report, ResetReason, Supervisor, TaskTable, Watchdog, WatchdogConfig};
 
 static TASKS: TaskTable<4> = TaskTable::new();
 
@@ -72,7 +72,7 @@ fn main() -> ! {
         (ResetReason::WatchdogTimeout, None)    => { /* timeout, supervisor itself stalled */ }
         (ResetReason::ForcedReset, _) | (ResetReason::PowerOn, _) => {}
     }
-    hazard3_watchdog::clear_stall_record(&mut wd);
+    hasard_watchdog::clear_stall_record(&mut wd);
 
     // 2. Start the hardware: 1 s timeout, 12 MHz clk_ref -> 12 cycles per µs tick.
     wd.start(&WatchdogConfig { timeout_us: 1_000_000, tick_cycles: 12, pause_in_debug: true }).unwrap();
@@ -91,7 +91,7 @@ fn main() -> ! {
     }
 
     // 4b. ...or async: implement `AsyncTimer` for your executor's timer
-    //     (e.g. a hazard3-executor timer) and spawn `sup.run(&timer, 100_000)`.
+    //     (e.g. a hasard-executor timer) and spawn `sup.run(&timer, 100_000)`.
 }
 ```
 
@@ -113,7 +113,7 @@ sequences against a fake register file.
 
 * The `hal` module has been validated against the PAC definitions and a fake register
   file, but not yet on physical RP2350 silicon.
-* No `hazard3-executor` dependency is taken; async integration goes through the small
+* No `hasard-executor` dependency is taken; async integration goes through the small
   `AsyncTimer` trait so any executor or hand-written timer future works.
 
 ## License

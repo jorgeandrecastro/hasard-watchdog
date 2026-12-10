@@ -1,12 +1,12 @@
 [package]
-name = "hazard3-watchdog"
+name = "hasard-watchdog"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.95"
-description = "Multi-task supervisor and RP2350 (Hazard3 RISC-V) hardware watchdog driver for no_std, zero-allocation firmware"
+description = "Multi-task supervisor and RP2350 (Hasard RISC-V) hardware watchdog driver for no_std, zero-allocation firmware"
 license = "MIT OR Apache-2.0"
 readme = "README.md"
-keywords = ["rp2350", "hazard3", "riscv", "watchdog", "no-std"]
+keywords = ["rp2350", "hasard", "riscv", "watchdog", "no-std"]
 categories = ["embedded", "no-std", "hardware-support"]
 
 [dependencies]
